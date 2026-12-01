@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
-import { Github, Twitter, Discord, Mail, Heart, Zap, Crown, Shield, Globe, Code } from 'lucide-react'
+import { Github, Twitter, MessageSquare, Mail, Heart, Zap, Crown, Shield, Globe, Code } from 'lucide-react'
 
 const footerLinks = {
   product: [
@@ -45,7 +45,7 @@ const footerLinks = {
 const socialLinks = [
   { platform: 'Twitter', href: 'https://twitter.com/nexora', icon: Twitter },
   { platform: 'GitHub', href: 'https://github.com/nexora', icon: Github },
-  { platform: 'Discord', href: 'https://discord.gg/nexora', icon: Discord },
+  { platform: 'Discord', href: 'https://discord.gg/nexora', icon: MessageSquare },
   { platform: 'Email', href: 'mailto:hello@nexora.dev', icon: Mail },
 ]
 
@@ -97,95 +97,27 @@ export function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Product links">
-            <h3 className="font-semibold text-nexora-white mb-4">Product</h3>
-            <ul className="space-y-3" role="list">
-              {footerLinks.product.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Creators links">
-            <h3 className="font-semibold text-nexora-white mb-4">Creators</h3>
-            <ul className="space-y-3" role="list">
-              {footerLinks.creators.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Company links">
-            <h3 className="font-semibold text-nexora-white mb-4">Company</h3>
-            <ul className="space-y-3" role="list">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Support links">
-            <h3 className="font-semibold text-nexora-white mb-4">Support</h3>
-            <ul className="space-y-3" role="list">
-              {footerLinks.support.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Legal links">
-            <h3 className="font-semibold text-nexora-white mb-4">Legal</h3>
-            <ul className="space-y-3" role="list">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {Object.entries(footerLinks).map(([section, links]) => (
+            <nav key={section} aria-label={`${section} links`}>
+              <h3 className="font-semibold text-nexora-white mb-4 capitalize">{section}</h3>
+              <ul className="space-y-3" role="list">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="text-body-md text-nexora-muted hover:text-nexora-electric-purple transition-colors duration-fast">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {features.map((feature) => {
             const Icon = feature.icon
             return (
-              <div
-                key={feature.label}
-                className="glass rounded-2xl p-6 hover:border-nexora-electric-purple/30 transition-all duration-normal"
-              >
+              <div key={feature.label} className="glass rounded-2xl p-6 hover:border-nexora-electric-purple/30 transition-all duration-normal">
                 <div className="w-12 h-12 rounded-xl bg-nexora-electric-purple/10 flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6 text-nexora-electric-purple" />
                 </div>
@@ -198,11 +130,9 @@ export function Footer() {
 
         <div className="pt-8 border-t border-nexora-border">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-body-sm text-nexora-muted">
-              © {currentYear} NEXORA. All rights reserved.
-            </p>
+            <p className="text-body-sm text-nexora-muted">© {currentYear} NEXORA. All rights reserved.</p>
             <div className="flex items-center gap-6 text-body-sm text-nexora-muted">
-              <span>Built with Next.js, React, Three.js & Framer Motion</span>
+              <span>Built with Next.js, React, Three.js &amp; Framer Motion</span>
               <span className="flex items-center gap-1.5">
                 <Heart className="w-4 h-4 text-nexora-accent-pink" aria-hidden="true" />
                 Made for creators
